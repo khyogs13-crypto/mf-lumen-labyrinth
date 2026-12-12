@@ -1,0 +1,108 @@
+/* Lumen Labyrinth — page layout, sidebar HUD and overlays. System fonts only, fully offline. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: radial-gradient(1200px 800px at 30% 20%, #1b2447 0%, #0b0f24 55%, #06081a 100%);
+  color: #e8ecff;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  user-select: none; -webkit-user-select: none;
+}
+#stage { display: flex; gap: 14px; padding: 10px; }
+#board-wrap { position: relative; }
+#board {
+  display: block; border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 2px rgba(124,140,255,.35), 0 0 42px rgba(88,101,242,.25);
+  background: #0d1230;
+  touch-action: none; cursor: pointer;
+}
+#banner {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(5,7,22,.45); border-radius: 18px; z-index: 5;
+}
+#banner.hidden { display: none; }
+#banner-card {
+  text-align: center; padding: 34px 48px; border-radius: 20px;
+  background: linear-gradient(160deg, rgba(32,40,86,.96), rgba(14,18,46,.96));
+  box-shadow: 0 18px 50px rgba(0,0,0,.6), 0 0 0 1px rgba(150,164,255,.45), 0 0 34px rgba(255,196,64,.18);
+  max-width: 560px;
+}
+#banner-title {
+  font-size: 46px; letter-spacing: 1px; line-height: 1.05;
+  background: linear-gradient(90deg, #ffe9a3, #ffc440 45%, #7ef0c9);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 26px rgba(255,196,64,.0);
+}
+#banner-text { margin: 14px 0 6px; font-size: 18px; line-height: 1.45; color: #dfe6ff; white-space: pre-line; }
+#banner-button {
+  margin-top: 16px; font-size: 20px; font-weight: 700; letter-spacing: .4px;
+  padding: 12px 38px; border: 0; border-radius: 999px; cursor: pointer; color: #231a02;
+  background: linear-gradient(180deg, #ffe08a, #ffb52e);
+  box-shadow: 0 8px 22px rgba(255,181,46,.4), inset 0 1px 0 #fff8;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+#banner-button:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 28px rgba(255,181,46,.55), inset 0 1px 0 #fff8; }
+#banner-button:active { transform: translateY(0) scale(.98); }
+#banner-hint { margin-top: 12px; font-size: 13px; color: #9aa7e8; }
+#panel {
+  width: 340px; display: flex; flex-direction: column; gap: 10px;
+  background: linear-gradient(170deg, rgba(30,38,82,.92), rgba(13,17,42,.94));
+  border: 1px solid rgba(140,155,255,.35); border-radius: 18px; padding: 16px 16px 12px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+#panel-head { display: flex; justify-content: space-between; align-items: flex-start; }
+#game-name {
+  font-size: 27px; font-weight: 800; line-height: 1.02; letter-spacing: 2px;
+  background: linear-gradient(90deg, #ffe9a3, #ffc440 50%, #7ef0c9);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#level-badge {
+  font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #0d1230;
+  background: linear-gradient(180deg, #9be7ff, #4fc3f7); border-radius: 999px; padding: 6px 12px;
+  box-shadow: 0 4px 14px rgba(79,195,247,.45);
+}
+#stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat {
+  background: rgba(10,14,38,.65); border: 1px solid rgba(124,140,255,.28);
+  border-radius: 12px; padding: 7px 12px 8px;
+}
+.stat-label { display: block; font-size: 10px; letter-spacing: 2px; color: #8f9be0; font-weight: 700; }
+.stat-value { display: block; font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; line-height: 1.15; }
+#goal {
+  background: rgba(255,196,64,.10); border: 1px solid rgba(255,196,64,.4);
+  border-radius: 12px; padding: 9px 12px;
+}
+#shard-row { font-size: 19px; font-weight: 800; color: #ffd76a; display: flex; gap: 8px; align-items: center; }
+#shard-icon { color: #ffc440; text-shadow: 0 0 12px rgba(255,196,64,.9); }
+#heart-row { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
+#hud-hearts { font-size: 19px; color: #ff5d7a; letter-spacing: 3px; text-shadow: 0 0 10px rgba(255,93,122,.7); }
+#hud-explored { font-size: 13px; font-weight: 700; color: #7ef0c9; }
+#goal-text { font-size: 13px; color: #c9d2ff; margin-top: 3px; line-height: 1.35; }
+#minimap-box { background: rgba(8,11,32,.7); border: 1px solid rgba(124,140,255,.3); border-radius: 12px; padding: 8px 10px 10px; }
+#minimap-title { font-size: 10px; letter-spacing: 2px; font-weight: 700; color: #8f9be0; margin-bottom: 6px; }
+#minimap { display: block; width: 312px; height: 248px; border-radius: 8px; background: #070a20; }
+#legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 13px; color: #c9d2ff; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
+.dot-player { background: #ffd76a; box-shadow: 0 0 8px #ffc440; }
+.dot-shard { background: #ffc440; border-radius: 2px; transform: rotate(45deg); box-shadow: 0 0 8px #ffc440; }
+.dot-exit { background: #2ee6a8; box-shadow: 0 0 9px #2ee6a8; }
+.dot-foe { background: #ff4d6d; box-shadow: 0 0 8px #ff4d6d; }
+#controls { display: flex; gap: 8px; }
+#controls button, #dpad button {
+  flex: 1; font: inherit; font-size: 14px; font-weight: 700; color: #e8ecff; cursor: pointer;
+  background: linear-gradient(180deg, #39468f, #232c5e); border: 1px solid rgba(150,164,255,.5);
+  border-radius: 10px; padding: 9px 4px; transition: transform .1s ease, filter .1s ease;
+}
+#controls button:hover, #dpad button:hover { filter: brightness(1.25); }
+#controls button:active, #dpad button:active { transform: scale(.95); }
+#dpad { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#dpad > button { width: 64px; flex: none; }
+#dpad-mid { display: flex; gap: 6px; }
+#dpad-mid button { width: 64px; flex: none; }
+#howto { font-size: 11.5px; color: #8f9be0; text-align: center; line-height: 1.4; }
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  #stage { flex-direction: column; align-items: center; }
+  #board { width: 94vw; height: auto; }
+}
