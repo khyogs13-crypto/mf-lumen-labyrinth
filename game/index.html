@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Labyrinth — a timed maze run</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="board-wrap">
+    <canvas id="board" width="880" height="800"></canvas>
+    <div id="banner" class="hidden">
+      <div id="banner-card">
+        <h1 id="banner-title">Lumen Labyrinth</h1>
+        <p id="banner-text"></p>
+        <button id="banner-button" type="button">Play</button>
+        <p id="banner-hint"></p>
+      </div>
+    </div>
+  </div>
+  <aside id="panel">
+    <header id="panel-head">
+      <div id="game-name">LUMEN<br>LABYRINTH</div>
+      <div id="level-badge">LEVEL <span id="hud-level">1</span></div>
+    </header>
+    <section id="stats">
+      <div class="stat"><span class="stat-label">TIME</span><span class="stat-value" id="hud-time">0:00.0</span></div>
+      <div class="stat"><span class="stat-label">STEPS</span><span class="stat-value" id="hud-steps">0</span></div>
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="hud-score">0</span></div>
+      <div class="stat"><span class="stat-label">BEST</span><span class="stat-value" id="hud-best">—</span></div>
+    </section>
+    <section id="goal">
+      <div id="shard-row"><span id="shard-icon">◆</span><span id="hud-shards">0 / 3 shards</span></div>
+      <div id="heart-row"><span id="hud-hearts">♥♥♥</span><span id="hud-explored">0% mapped</span></div>
+      <div id="goal-text">Gather every lumen shard to unseal the exit portal.</div>
+    </section>
+    <section id="minimap-box">
+      <div id="minimap-title">MAP — fills as you explore</div>
+      <canvas id="minimap" width="312" height="248"></canvas>
+    </section>
+    <section id="legend">
+      <div><span class="dot dot-player"></span>You</div>
+      <div><span class="dot dot-shard"></span>Lumen shard</div>
+      <div><span class="dot dot-exit"></span>Exit portal</div>
+      <div><span class="dot dot-foe"></span>Sentinel — avoid!</div>
+    </section>
+    <section id="controls">
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-mute" type="button">Sound: on</button>
+      <button id="btn-restart" type="button">Restart</button>
+    </section>
+    <section id="dpad">
+      <button type="button" data-dir="up" aria-label="Move up">▲</button>
+      <div id="dpad-mid">
+        <button type="button" data-dir="left" aria-label="Move left">◀</button>
+        <button type="button" data-dir="down" aria-label="Move down">▼</button>
+        <button type="button" data-dir="right" aria-label="Move right">▶</button>
+      </div>
+    </section>
+    <footer id="howto">WASD / arrows to move · click a corridor to walk there · P pause · M mute · R restart</footer>
+  </aside>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
